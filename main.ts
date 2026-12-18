@@ -1,3 +1,5 @@
+import { mkdirSync, writeFileSync } from "node:fs";
+
 // One line: the worst advice the writer ever actually followed.
 // Built in two halves: the opener (the advice) and the punchline (the cost).
 
@@ -24,6 +26,6 @@ const line = opener + punch;
 validate(line);
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-await Bun.$`mkdir -p ${outDir}`.quiet();
-await Bun.write(`${outDir}/entry.txt`, line);
+mkdirSync(outDir, { recursive: true });
+writeFileSync(`${outDir}/entry.txt`, line);
 console.log(`wrote ${line.length} chars to ${outDir}/entry.txt`);
